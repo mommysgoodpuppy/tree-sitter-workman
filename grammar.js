@@ -22,7 +22,13 @@ module.exports = grammar({
         $.symbol,
       ),
 
-    comment: ($) => token(seq("--", /.*/)),
+    comment: ($) =>
+      token(
+        seq(
+          choice("--", "//"),
+          /.*/,
+        ),
+      ),
 
     string: ($) =>
       token(seq('"', repeat(choice(/[^"\\\n]/, /\\./)), '"')),
@@ -39,6 +45,7 @@ module.exports = grammar({
           1,
           choice(
             "let",
+            "mut",
             "rec",
             "and",
             "type",
